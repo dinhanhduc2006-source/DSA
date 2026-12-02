@@ -54,43 +54,43 @@ public class ZigZagTraversal {
 
   public static void main(String[] args) {
     Scanner sc = new Scanner(System.in);
-    int n= sc.nextInt();
+    int n = sc.nextInt();
 
-    Map<Integer,Node> map = new HashMap<>();
+    Map<Integer, Node> map = new HashMap<>();
     Set<Integer> childSet = new HashSet<>();
 
-    for (int i=0;i<n-1;i++){
-      int parentValue =sc.nextInt();
-      int childValue=sc.nextInt();
-      String direction= sc.next();
+    for (int i = 0; i < n - 1; i++) {
+      int parentValue = sc.nextInt();
+      int childValue = sc.nextInt();
+      String direction = sc.next();
 
       Node parent = map.get(parentValue);
 
-      if (parent == null){
+      if (parent == null) {
         parent = new Node(parentValue);
-        map.put(parentValue,parent);
+        map.put(parentValue, parent);
       }
 
-      Node child =map.get(childValue);
+      Node child = map.get(childValue);
 
-      if (child==null){
-        child=new Node(childValue);
-        map.put(childValue,child);
+      if (child == null) {
+        child = new Node(childValue);
+        map.put(childValue, child);
       }
 
-      if (direction.equals("L")){
-        parent.left=child;
+      if (direction.equals("L")) {
+        parent.left = child;
       } else {
-        parent.right=child;
+        parent.right = child;
       }
 
       childSet.add(childValue);
     }
 
-    Node root =null;
-    for (int value: map.keySet()){
-      if (!childSet.contains(value)){
-        root=map.get(value);
+    Node root = null;
+    for (int value : map.keySet()) {
+      if (!childSet.contains(value)) {
+        root = map.get(value);
         break;
       }
     }

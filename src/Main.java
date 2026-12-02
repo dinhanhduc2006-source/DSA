@@ -1,36 +1,40 @@
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.util.StringTokenizer;
+
+import java.util.Scanner;
+import java.util.Stack;
 
 public class Main {
-  public static void main(String[] args) throws Exception {
-    BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-    char[] s = br.readLine().trim().toCharArray();
-    int q = Integer.parseInt(br.readLine().trim());
+  static int n,k;
+  static int [] arrBanDau,result;
+  static int count =0;
 
-    StringBuilder sb = new StringBuilder();
-    while (q-- > 0) {
-      StringTokenizer st = new StringTokenizer(br.readLine());
-      char type = st.nextToken().charAt(0);
-      if (type == 'q') {
-        int l = Integer.parseInt(st.nextToken()) - 1;
-        int r = Integer.parseInt(st.nextToken()) - 1;
-        boolean ok = true;
-        while (l < r) {
-          if (s[l] != s[r]) {
-            ok = false;
-            break;
-          }
-          l++;
-          r--;
-        }
-        sb.append(ok ? "YES\n" : "NO\n");
-      } else {
-        int u = Integer.parseInt(st.nextToken()) - 1;
-        char x = st.nextToken().charAt(0);
-        s[u] = x;
+  static void solve(int i,int len,int sum){
+    if (sum==k){
+      for (int j = 0; j < len; j++) {
+        System.out.print(result[j]+" ");
       }
+      System.out.println();
+      count++;
+      return;
     }
-    System.out.print(sb);
+    if (i==n){
+      return;
+    }
+    solve(i+1,len,sum);
+    result[len]=arrBanDau[i];
+    solve(i+1,len+1,sum+result[len]);
+  }
+
+  public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    n= sc.nextInt();
+    k=sc.nextInt();
+    arrBanDau = new int[n];
+    result= new int[n];
+    for (int i = 0; i < n; i++) {
+      arrBanDau[i]=sc.nextInt();
+    }
+
+    solve(0,0,0);
+    System.out.println(count);
   }
 }
